@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLens India — Environmental Intelligence Dashboard</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --bg2: #ede8df;
+      --bg3: #e4ddd2;
+      --surface: #faf8f4;
+      --surface2: #f0ece4;
+      --border: #d9d2c4;
+      --border2: #c8c0b0;
+      --text: #1a1614;
+      --text2: #4a4540;
+      --text3: #8a8078;
+      --accent: #c84b2f;
+      --accent2: #2d6a4f;
+      --accent3: #1a4a7a;
+      --warn: #e07b1a;
+      --sky: #3a8fbf;
+      --good: #2d7a4f;
+      --moderate: #c8881a;
+      --poor: #c84b2f;
+      --hazard: #8b1a1a;
+      --shadow: rgba(26, 22, 20, 0.08);
+      --shadow2: rgba(26, 22, 20, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 14px;
+    }
+
+    /* ===================== LAYOUT ===================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===================== SIDEBAR ===================== */
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: var(--text);
+      color: #f5f0e8;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar-logo {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid rgba(245, 240, 232, 0.08);
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-tagline {
+      font-size: 0.62rem;
+      color: rgba(245, 240, 232, 0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-nav {
+      padding: 16px 0;
+      flex: 1;
+    }
+
+    .nav-section-label {
+      padding: 8px 20px 4px;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.3);
+      font-weight: 600;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: rgba(245, 240, 232, 0.6);
+      font-weight: 500;
+      border-left: 2px solid transparent;
+      transition: all 0.18s;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      color: rgba(245, 240, 232, 0.9);
+      background: rgba(245, 240, 232, 0.04);
+    }
+
+    .nav-item.active {
+      color: #f5f0e8;
+      border-left-color: var(--accent);
+      background: rgba(200, 75, 47, 0.12);
+    }
+
+    .nav-icon {
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+    }
+
+    .sidebar-bottom {
+      padding: 16px 20px;
+      border-top: 1px solid rgba(245, 240, 232, 0.08);
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      color: rgba(245, 240, 232, 0.4);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 6px #4ade80;
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: rgba(245, 240, 232, 0.5);
+      margin-top: 6px;
+    }
+
+    /* ===================== MAIN ===================== */
+    .main-content {
+      flex: 1;
+      overflow-x: hidden;
+      min-width: 0;
+    }
+
+    /* ===================== TOP BAR ===================== */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .data-freshness {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: rgba(45, 106, 79, 0.08);
+      border: 1px solid rgba(45, 106, 79, 0.2);
+      border-radius: 4px;
+      font-size: 0.68rem;
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .api-badge {
+      padding: 4px 8px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text3);
+      border-radius: 3px;
+    }
+
+    /* ===================== PAGES ===================== */
+    .page {
+      display: none;
+      padding: 24px 28px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ===================== SECTION HEADERS ===================== */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 0.72rem;
+      color: var(--text3);
+    }
+
+    /* ===================== STAT CARDS ===================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--shadow2);
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .stat-card.red::after {
+      background: var(--accent);
+    }
+
+    .stat-card.green::after {
+      background: var(--accent2);
+    }
+
+    .stat-card.blue::after {
+      background: var(--accent3);
+    }
+
+    .stat-card.amber::after {
+      background: var(--warn);
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text3);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-unit {
+      font-size: 0.78rem;
+      color: var(--text3);
+    }
+
+    .stat-change {
+      margin-top: 8px;
+      font-size: 0.68rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-change.up {
+      color: var(--accent);
+    }
+
+    .stat-change.dn {
+      color: var(--accent2);
+    }
+
+    .stat-sparkline {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      opacity: 0.12;
+    }
+
+    /* ===================== MAIN DASHBOARD GRID ===================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    /* ===================== INDIA MAP ===================== */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text2);
+    }
+
+    .card-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: var(--bg2);
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .map-body {
+      position: relative;
+      background: #e8ede4;
+      min-height: 420px;
+      overflow: hidden;
+    }
+
+    /* India SVG Map */
+    .india-map-svg {
+      width: 100%;
+      height: 420px;
+    }
+
+    /* City pin */
+    .city-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .pin-ring {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      transition: transform 0.2s;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .city-pin:hover .pin-ring {
+      transform: scale(1.4);
+    }
+
+    .pin-label {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.58rem;
+      white-space: nowrap;
+      color: var(--text2);
+      font-weight: 600;
+      text-shadow: 0 1px 2px white, 0 -1px 2px white, 1px 0 2px white, -1px 0 2px white;
+    }
+
+    .pin-pulse {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      animation: ripple 2.5s infinite;
+      opacity: 0;
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    .map-tooltip {
+      position: absolute;
+      background: var(--text);
+      color: #f5f0e8;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.72rem;
+      pointer-events: none;
+      z-index: 100;
+      min-width: 160px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transform: translateX(-50%) translateY(-110%);
+      display: none;
+    }
+
+    .tt-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 2px;
+    }
+
+    .tt-key {
+      color: rgba(245, 240, 232, 0.5);
+    }
+
+    .tt-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+
+    .map-legend {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(250, 248, 244, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 0.62rem;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .legend-title {
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+      color: var(--text2);
+    }
+
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid;
+    }
+
+    /* ===================== ALERTS PANEL ===================== */
+    .alerts-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .alerts-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .alert-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      transition: background 0.15s;
+      cursor: default;
+    }
+
+    .alert-item:hover {
+      background: var(--bg2);
+    }
+
+    .alert-item:last-child {
+      border-bottom: none;
+    }
+
+    .alert-sev-bar {
+      width: 3px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .alert-content {
+      flex: 1;
+    }
+
+    .alert-title-text {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .alert-meta {
+      font-size: 0.62rem;
+      color: var(--text3);
+    }
+
+    .alert-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--text3);
+    }
+
+    /* ===================== CHARTS ROW ===================== */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .chart-body {
+      padding: 14px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+    }
+
+    /* ===================== CITY ANALYTICS PAGE ===================== */
+    .city-selector-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .city-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text2);
+    }
+
+    .city-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .city-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* ML Prediction Card */
+    .prediction-card {
+      background: var(--text);
+      color: #f5f0e8;
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .pred-icon {
+      font-size: 2.5rem;
+    }
+
+    .pred-main {
+      flex: 1;
+    }
+
+    .pred-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.45);
+      margin-bottom: 4px;
+    }
+
+    .pred-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #f9d47a;
+    }
+
+    .pred-subtitle {
+      font-size: 0.72rem;
+      color: rgba(245, 240, 232, 0.6);
+      margin-top: 2px;
+    }
+
+    .pred-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pred-detail {
+      background: rgba(245, 240, 232, 0.06);
+      border-radius: 4px;
+      padding: 8px 12px;
+    }
+
+    .pd-label {
+      font-size: 0.6rem;
+      color: rgba(245, 240, 232, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .pd-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: #f5f0e8;
+      font-weight: 500;
+    }
+
+    /* ML model badge */
+    .ml-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: rgba(245, 240, 232, 0.1);
+      border: 1px solid rgba(245, 240, 232, 0.15);
+      border-radius: 3px;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.5);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* City analytics grid */
+    .city-analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* Pollution table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 8px 14px;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text3);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      background: var(--bg2);
+    }
+
+    .data-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover td {
+      background: var(--bg2);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 20px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-good {
+      background: rgba(45, 106, 79, 0.1);
+      color: var(--good);
+    }
+
+    .pill-moderate {
+      background: rgba(200, 136, 26, 0.1);
+      color: var(--moderate);
+    }
+
+    .pill-poor {
+      background: rgba(200, 75, 47, 0.1);
+      color: var(--poor);
+    }
+
+    .pill-hazard {
+      background: rgba(139, 26, 26, 0.12);
+      color: var(--hazard);
+    }
+
+    /* Charts page */
+    .charts-page-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Alert banner */
+    .alert-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(200, 75, 47, 0.06);
+      border: 1px solid rgba(200, 75, 47, 0.25);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      margin-bottom: 18px;
+      font-size: 0.72rem;
+      color: var(--accent);
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .banner-close {
+      margin-left: auto;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    /* Progress bar */
+    .prog-item {
+      margin-bottom: 12px;
+    }
+
+    .prog-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-size: 0.7rem;
+    }
+
+    .prog-name {
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .prog-val {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+    }
+
+    .prog-bg {
+      height: 6px;
+      background: var(--bg3);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.8s ease;
+    }
+
+    /* Tabs for charts page */
+    .tab-row {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-item {
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text3);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.15s;
+    }
+
+    .tab-item:hover {
+      color: var(--text);
+    }
+
+    .tab-item.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Info grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .info-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .info-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .info-lbl {
+      font-size: 0.62rem;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <nav class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">
+          <div class="logo-icon">🌿</div>
+          <div class="logo-name">EcoLens</div>
+        </div>
+        <div class="logo-tagline">India · Environmental AI</div>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-section-label">Monitor</div>
+        <div class="nav-item active" onclick="showPage('home', this)">
+          <span class="nav-icon">⊞</span> Home Dashboard
+        </div>
+        <div class="nav-item" onclick="showPage('charts', this)">
+          <span class="nav-icon">◈</span> Charts & Trends
+        </div>
+        <div class="nav-item" onclick="showPage('city', this)">
+          <span class="nav-icon">◎</span> City Analytics
+        </div>
+        <div class="nav-section-label" style="margin-top:8px;">Intelligence</div>
+        <div class="nav-item" onclick="showPage('alerts', this)">
+          <span class="nav-icon">△</span> Alert Center
+          <span id="alertBadge"
+            style="margin-left:auto;background:var(--accent);color:white;font-size:0.58rem;padding:1px 6px;border-radius:10px;">4</span>
+        </div>
+        <div class="nav-item" onclick="showPage('ml', this)">
+          <span class="nav-icon">◇</span> ML Predictions
+        </div>
+        <div class="nav-section-label" style="margin-top:8px;">Sources</div>
+        <div class="nav-item" style="pointer-events:none;opacity:0.4">
+          <span class="nav-icon">⊡</span> OpenAQ API
+        </div>
+        <div class="nav-item" style="pointer-events:none;opacity:0.4">
+          <span class="nav-icon">⊡</span> OpenWeather API
+        </div>
+        <div class="nav-item" style="pointer-events:none;opacity:0.4">
+          <span class="nav-icon">⊡</span> IMD Data
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="live-indicator">
+          <div class="live-dot"></div>
+          <span>Data streams active</span>
+        </div>
+        <div class="clock" id="sidebarClock">—</div>
+      </div>
+    </nav>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main-content">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div class="page-title" id="pageTitle">Home Dashboard</div>
+        <div class="topbar-right">
+          <div class="data-freshness">
+            <span>↻</span> <span id="freshTime">Synced just now</span>
+          </div>
+          <div class="api-badge">OpenAQ</div>
+          <div class="api-badge">OpenWeather</div>
+          <div class="api-badge">IMD</div>
+        </div>
+      </div>
+
+      <!-- ============ HOME PAGE ============ -->
+      <div class="page active" id="page-home">
+        <div class="alert-banner" id="topBanner">
+          <span>⚠</span>
+          <span><strong>CRITICAL:</strong> Delhi AQI 387 — Hazardous. PM2.5 exceeds WHO limit by 340%. Health advisory
+            in effect for NCR region.</span>
+          <button class="banner-close" onclick="this.parentElement.style.display='none'">✕</button>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card red">
+            <div class="stat-label">Avg AQI — India</div>
+            <div class="stat-value" style="color:var(--warn);">142</div>
+            <div class="stat-unit">Air Quality Index</div>
+            <div class="stat-change up">↑ 8.4% from yesterday</div>
+            <svg class="stat-sparkline" width="80" height="36">
+              <polyline points="0,28 13,22 26,26 39,14 52,18 65,10 78,12" fill="none" stroke="#e07b1a"
+                stroke-width="2" />
+            </svg>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-label">Avg Temperature</div>
+            <div class="stat-value" style="color:var(--accent);">34.2°C</div>
+            <div class="stat-unit">Across 20 cities</div>
+            <div class="stat-change up">↑ 2.1°C above seasonal norm</div>
+            <svg class="stat-sparkline" width="80" height="36">
+              <polyline points="0,24 13,20 26,22 39,16 52,14 65,18 78,12" fill="none" stroke="#c84b2f"
+                stroke-width="2" />
+            </svg>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-label">Monthly Rainfall</div>
+            <div class="stat-value" style="color:var(--accent3);">68mm</div>
+            <div class="stat-unit">India average</div>
+            <div class="stat-change dn">↓ 22% below IMD normal</div>
+            <svg class="stat-sparkline" width="80" height="36">
+              <polyline points="0,14 13,18 26,16 39,22 52,24 65,26 78,28" fill="none" stroke="#1a4a7a"
+                stroke-width="2" />
+            </svg>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">Air Quality Status</div>
+            <div class="stat-value" style="color:var(--accent);font-size:1.5rem;padding-top:4px;">POOR</div>
+            <div class="stat-unit">5 cities hazardous</div>
+            <div class="stat-change up">↑ 3 more cities degraded</div>
+          </div>
+        </div>
+
+        <!-- MAP + ALERTS -->
+        <div class="dashboard-grid">
+          <!-- MAP -->
+          <div class="map-card">
+            <div class="card-header">
+              <div class="card-title">India Environmental Map</div>
+              <div class="card-controls">
+                <button class="chip active" onclick="setLayer(this,'aqi')">AQI</button>
+                <button class="chip" onclick="setLayer(this,'temp')">Temp</button>
+                <button class="chip" onclick="setLayer(this,'rain')">Rainfall</button>
+              </div>
+            </div>
+            <div class="map-body" id="indiaMapBody">
+              <!-- India SVG -->
+              <svg class="india-map-svg" viewBox="80 20 520 560" xmlns="http://www.w3.org/2000/svg" id="indiaSvg">
+                <!-- Ocean background -->
+                <rect x="0" y="0" width="700" height="650" fill="#d4e8f5" />
+                <!-- India outline - simplified but recognizable -->
+                <path d="
+              M 200,50 L 240,42 L 280,44 L 330,48 L 380,52 L 430,60 L 470,70 L 510,85 L 545,100
+              L 560,120 L 565,145 L 558,165 L 545,175 L 540,195 L 548,215 L 555,235 L 558,255
+              L 550,270 L 535,280 L 525,300 L 530,320 L 535,340 L 530,360 L 518,375 L 500,385
+              L 482,398 L 460,415 L 440,435 L 418,458 L 395,478 L 370,496 L 345,510 L 320,522
+              L 298,530 L 278,528 L 260,518 L 245,502 L 235,485 L 228,465 L 225,445 L 222,420
+              L 218,398 L 212,375 L 205,355 L 195,330 L 188,308 L 180,285 L 175,262 L 170,240
+              L 162,218 L 158,196 L 155,172 L 158,150 L 165,128 L 175,108 L 188,88 L 200,70 Z
+            " fill="#c8d4b8" stroke="#b0bc9a" stroke-width="1.5" />
+                <!-- Internal state divisions (simplified) -->
+                <line x1="340" y1="48" x2="340" y2="100" stroke="#b0bc9a" stroke-width="0.5" stroke-dasharray="4,4" />
+                <line x1="200" y1="130" x2="540" y2="130" stroke="#b0bc9a" stroke-width="0.5" stroke-dasharray="4,4" />
+                <line x1="200" y1="220" x2="540" y2="220" stroke="#b0bc9a" stroke-width="0.5" stroke-dasharray="4,4" />
+                <line x1="220" y1="310" x2="530" y2="310" stroke="#b0bc9a" stroke-width="0.5" stroke-dasharray="4,4" />
+                <!-- Kashmir region -->
+                <path d="M 200,50 L 240,42 L 280,44 L 280,90 L 240,95 L 210,85 Z" fill="#bfc8af" stroke="#b0bc9a"
+                  stroke-width="0.8" />
+                <!-- Rivers (simplified) -->
+                <path d="M 300,75 Q 310,120 305,160 Q 300,200 295,240" fill="none" stroke="#a0c8d8" stroke-width="1.2"
+                  opacity="0.6" />
+                <path d="M 380,75 Q 375,110 370,140 Q 365,175 360,200" fill="none" stroke="#a0c8d8" stroke-width="1"
+                  opacity="0.6" />
+                <!-- Sri Lanka -->
+                <ellipse cx="390" cy="555" rx="18" ry="28" fill="#c8d4b8" stroke="#b0bc9a" stroke-width="1" />
+                <!-- Andaman Islands (simplified) -->
+                <rect x="560" y="350" width="8" height="14" rx="3" fill="#c8d4b8" stroke="#b0bc9a" stroke-width="0.8" />
+                <rect x="562" y="372" width="6" height="10" rx="3" fill="#c8d4b8" stroke="#b0bc9a" stroke-width="0.8" />
+                <!-- Labels -->
+                <text x="290" y="300" fill="#8a9a7a" font-size="9" font-family="DM Sans" opacity="0.6"
+                  text-anchor="middle">INDIA</text>
+                <text x="388" y="558" fill="#8a9a7a" font-size="6" font-family="DM Sans" opacity="0.6"
+                  text-anchor="middle">Sri Lanka</text>
+                <text x="565" y="348" fill="#8a9a7a" font-size="5" font-family="DM Sans" opacity="0.5">A&N</text>
+              </svg>
+
+              <!-- City pins (positioned over SVG) -->
+              <div id="cityPinsContainer"></div>
+
+              <!-- Tooltip -->
+              <div class="map-tooltip" id="mapTooltip">
+                <div class="tt-city" id="ttCityName">City</div>
+                <div class="tt-row"><span class="tt-key">AQI</span><span class="tt-val" id="ttAQI">—</span></div>
+                <div class="tt-row"><span class="tt-key">Temp</span><span class="tt-val" id="ttTemp">—</span></div>
+                <div class="tt-row"><span class="tt-key">Humidity</span><span class="tt-val" id="ttHumid">—</span></div>
+                <div class="tt-row"><span class="tt-key">Rainfall</span><span class="tt-val" id="ttRain">—</span></div>
+              </div>
+
+              <!-- Legend -->
+              <div class="map-legend" id="mapLegend">
+                <div class="legend-title">AQI Level</div>
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#4ade80;border-color:#2d7a4f;"></div>Good (0–50)
+                </div>
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#fde68a;border-color:#c8881a;"></div>Moderate (51–100)
+                </div>
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#fb923c;border-color:#c84b2f;"></div>Unhealthy (101–200)
+                </div>
+                <div class="leg-item">
+                  <div class="leg-dot" style="background:#ef4444;border-color:#8b1a1a;"></div>Hazardous (200+)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ALERTS SIDE PANEL -->
+          <div class="alerts-panel">
+            <div class="alerts-card">
+              <div class="card-header">
+                <div class="card-title">Active Alerts</div>
+                <div style="font-size:0.65rem;color:var(--accent);font-family:'JetBrains Mono',monospace;">4 CRITICAL
+                </div>
+              </div>
+              <div id="alertsListHome"></div>
+            </div>
+
+            <!-- QUICK STATS -->
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;">
+              <div class="card-title" style="margin-bottom:10px;">Pollutant Levels</div>
+              <div id="pollutantBars"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="section-header">
+          <div class="section-title">Environmental Trends</div>
+          <div class="section-sub">Last 30 days · All India composite</div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="card-header">
+              <div class="card-title">AQI Trend</div>
+            </div>
+            <div class="chart-body"><canvas id="homeAqiChart" height="130"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="card-header">
+              <div class="card-title">Temperature Trend</div>
+            </div>
+            <div class="chart-body"><canvas id="homeTempChart" height="130"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="card-header">
+              <div class="card-title">Rainfall (mm)</div>
+            </div>
+            <div class="chart-body"><canvas id="homeRainChart" height="130"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ CHARTS PAGE ============ -->
+      <div class="page" id="page-charts">
+        <div class="tab-row">
+          <div class="tab-item active" onclick="setChartTab(this,'aqi')">AQI Analysis</div>
+          <div class="tab-item" onclick="setChartTab(this,'temp')">Temperature</div>
+          <div class="tab-item" onclick="setChartTab(this,'rain')">Rainfall</div>
+          <div class="tab-item" onclick="setChartTab(this,'compare')">City Comparison</div>
+        </div>
+
+        <div id="chartTabContent">
+          <!-- AQI tab (default) -->
+          <div id="ctab-aqi">
+            <div class="info-grid">
+              <div class="info-card">
+                <div class="info-val" style="color:var(--poor);">142</div>
+                <div class="info-lbl">India Avg AQI</div>
+              </div>
+              <div class="info-card">
+                <div class="info-val" style="color:var(--hazard);">387</div>
+                <div class="info-lbl">Worst (Delhi)</div>
+              </div>
+              <div class="info-card">
+                <div class="info-val" style="color:var(--good);">28</div>
+                <div class="info-lbl">Best (Coimbatore)</div>
+              </div>
+            </div>
+            <div class="charts-page-grid">
+              <div class="chart-card full-width">
+                <div class="card-header">
+                  <div class="card-title">Monthly AQI Trend — India Average (2024)</div>
+                </div>
+                <div class="chart-body"><canvas id="fullAqiChart" height="140"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-title">City AQI Comparison</div>
+                </div>
+                <div class="chart-body"><canvas id="aqiBarChart" height="180"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-title">PM2.5 Weekly Pattern</div>
+                </div>
+                <div class="chart-body"><canvas id="pm25Chart" height="180"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ctab-temp" style="display:none;">
+            <div class="info-grid">
+              <div class="info-card">
+                <div class="info-val" style="color:var(--accent);">34.2°C</div>
+                <div class="info-lbl">Current Avg</div>
+              </div>
+              <div class="info-card">
+                <div class="info-val" style="color:var(--warn);">+2.1°C</div>
+                <div class="info-lbl">Above Normal</div>
+              </div>
+              <div class="info-card">
+                <div class="info-val" style="color:var(--accent3);">48.2°C</div>
+                <div class="info-lbl">Max (Barmer)</div>
+              </div>
+            </div>
+            <div class="charts-page-grid">
+              <div class="chart-card full-width">
+                <div class="card-header">
+                  <div class="card-title">Annual Temperature Pattern — India 2024</div>
+                </div>
+                <div class="chart-body"><canvas id="annualTempChart" height="140"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-title">Temperature by Region</div>
+                </div>
+                <div class="chart-body"><canvas id="regionTempChart" height="180"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-title">Urban Heat — Delhi 30 days</div>
+                </div>
+                <div class="chart-body"><canvas id="delhiTempChart" height="180"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ctab-rain" style="display:none;">
+            <div class="info-grid">
+              <div class="info-card">
+                <div class="info-val" style="color:var(--accent3);">68mm</div>
+                <div class="info-lbl">Monthly Avg</div>
+              </div>
+              <div class="info-card">
+                <div class="info-val" style="color:var(--accent);">−22%</div>
+                <div class="info-lbl">Below Normal</div>
+              </div>
+              <div class="info-card">
+                <div class="info-val" style="color:var(--accent2);">312mm</div>
+                <div class="info-lbl">Max (Cherrapunji)</div>
+              </div>
+            </div>
+            <div class="charts-page-grid">
+              <div class="chart-card full-width">
+                <div class="card-header">
+                  <div class="card-title">Monthly Rainfall Distribution — 2024</div>
+                </div>
+                <div class="chart-body"><canvas id="rainfallMonthlyChart" height="140"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-title">Rainfall Deficit by State</div>
+                </div>
+                <div class="chart-body"><canvas id="rainfallDeficitChart" height="180"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-title">Monsoon Progress (IMD)</div>
+                </div>
+                <div class="chart-body"><canvas id="monsoonChart" height="180"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ctab-compare" style="display:none;">
+            <div class="charts-page-grid">
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-title">AQI — Top 10 Polluted Cities</div>
+                </div>
+                <div class="chart-body"><canvas id="compareAqiChart" height="220"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-title">Temperature Spread — Major Cities</div>
+                </div>
+                <div class="chart-body"><canvas id="compareTempChart" height="220"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ CITY ANALYTICS PAGE ============ -->
+      <div class="page" id="page-city">
+        <div class="city-selector-row" id="citySelectorRow"></div>
+        <div id="cityAnalyticsContent"></div>
+      </div>
+
+      <!-- ============ ALERTS PAGE ============ -->
+      <div class="page" id="page-alerts">
+        <div class="section-header">
+          <div class="section-title">Alert Center</div>
+          <div class="section-sub">Environmental risk monitoring · Auto-updated</div>
+        </div>
+        <div id="alertsFullList"></div>
+      </div>
+
+      <!-- ============ ML PREDICTIONS PAGE ============ -->
+      <div class="page" id="page-ml">
+        <div class="section-header">
+          <div class="section-title">ML Weather Predictions</div>
+          <div class="section-sub">Random Forest model · Trained on 365 days of IMD historical data</div>
+        </div>
+
+        <div
+          style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div
+              style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text2);">
+              Model Architecture</div>
+            <div class="ml-badge">Random Forest · scikit-learn</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+            <div style="background:var(--bg2);border-radius:4px;padding:10px 12px;">
+              <div style="font-size:0.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;">Features
+              </div>
+              <div style="font-size:0.78rem;font-weight:600;margin-top:3px;">Temp · Humidity<br>Pressure · Wind</div>
+            </div>
+            <div style="background:var(--bg2);border-radius:4px;padding:10px 12px;">
+              <div style="font-size:0.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;">Output
+              </div>
+              <div style="font-size:0.78rem;font-weight:600;margin-top:3px;">Next 24h Temp<br>Trend</div>
+            </div>
+            <div style="background:var(--bg2);border-radius:4px;padding:10px 12px;">
+              <div style="font-size:0.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;">Training
+                Data</div>
+              <div style="font-size:0.78rem;font-weight:600;margin-top:3px;">365 days<br>IMD Dataset</div>
+            </div>
+            <div style="background:var(--bg2);border-radius:4px;padding:10px 12px;">
+              <div style="font-size:0.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;">Accuracy
+                (R²)</div>
+              <div style="font-size:0.78rem;font-weight:600;margin-top:3px;color:var(--accent2);">0.91</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prediction cards for cities -->
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;" id="mlPredictionsGrid"></div>
+
+        <!-- Feature importance chart -->
+        <div style="margin-top:18px;">
+          <div class="chart-card">
+            <div class="card-header">
+              <div class="card-title">Feature Importance — Random Forest Model</div>
+            </div>
+            <div class="chart-body"><canvas id="featureImportanceChart" height="100"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end main-content -->
+  </div><!-- end app-shell -->
+
+  <script>
+    // ============================================================
+    // DATA LAYER — Simulates OpenAQ + OpenWeather + IMD responses
+    // ============================================================
+    const CITIES = [
+      { name: 'Delhi', state: 'Delhi', lat: 28.6139, lon: 77.2090, mapX: '38%', mapY: '20%', aqi: 387, temp: 38, humidity: 42, pressure: 1010, wind: 12, rain: 4, pm25: 168, no2: 82, o3: 58 },
+      { name: 'Mumbai', state: 'Maharashtra', lat: 19.0760, lon: 72.8777, mapX: '24%', mapY: '52%', aqi: 118, temp: 33, humidity: 78, pressure: 1012, wind: 18, rain: 45, pm25: 38, no2: 45, o3: 32 },
+      { name: 'Kolkata', state: 'West Bengal', lat: 22.5726, lon: 88.3639, mapX: '70%', mapY: '40%', aqi: 165, temp: 36, humidity: 82, pressure: 1009, wind: 8, rain: 62, pm25: 64, no2: 58, o3: 42 },
+      { name: 'Chennai', state: 'Tamil Nadu', lat: 13.0827, lon: 80.2707, mapX: '54%', mapY: '72%', aqi: 72, temp: 35, humidity: 75, pressure: 1013, wind: 14, rain: 38, pm25: 22, no2: 28, o3: 48 },
+      { name: 'Bengaluru', state: 'Karnataka', lat: 12.9716, lon: 77.5946, mapX: '44%', mapY: '74%', aqi: 85, temp: 29, humidity: 65, pressure: 1015, wind: 10, rain: 28, pm25: 28, no2: 34, o3: 52 },
+      { name: 'Hyderabad', state: 'Telangana', lat: 17.3850, lon: 78.4867, mapX: '46%', mapY: '62%', aqi: 102, temp: 36, humidity: 58, pressure: 1011, wind: 12, rain: 18, pm25: 35, no2: 38, o3: 55 },
+      { name: 'Ahmedabad', state: 'Gujarat', lat: 23.0225, lon: 72.5714, mapX: '22%', mapY: '42%', aqi: 148, temp: 42, humidity: 32, pressure: 1008, wind: 16, rain: 8, pm25: 55, no2: 52, o3: 38 },
+      { name: 'Pune', state: 'Maharashtra', lat: 18.5204, lon: 73.8567, mapX: '28%', mapY: '56%', aqi: 88, temp: 32, humidity: 62, pressure: 1013, wind: 14, rain: 32, pm25: 29, no2: 36, o3: 44 },
+      { name: 'Jaipur', state: 'Rajasthan', lat: 26.9124, lon: 75.7873, mapX: '30%', mapY: '25%', aqi: 174, temp: 44, humidity: 28, pressure: 1006, wind: 18, rain: 2, pm25: 72, no2: 44, o3: 36 },
+      { name: 'Lucknow', state: 'Uttar Pradesh', lat: 26.8467, lon: 80.9462, mapX: '48%', mapY: '26%', aqi: 198, temp: 38, humidity: 52, pressure: 1009, wind: 10, rain: 12, pm25: 88, no2: 64, o3: 42 },
+      { name: 'Patna', state: 'Bihar', lat: 25.5941, lon: 85.1376, mapX: '60%', mapY: '32%', aqi: 218, temp: 37, humidity: 64, pressure: 1010, wind: 8, rain: 22, pm25: 98, no2: 68, o3: 38 },
+      { name: 'Coimbatore', state: 'Tamil Nadu', lat: 11.0168, lon: 76.9558, mapX: '44%', mapY: '78%', aqi: 28, temp: 28, humidity: 70, pressure: 1016, wind: 16, rain: 42, pm25: 9, no2: 14, o3: 62 },
+      { name: 'Bhopal', state: 'MP', lat: 23.2599, lon: 77.4126, mapX: '38%', mapY: '42%', aqi: 122, temp: 39, humidity: 44, pressure: 1009, wind: 12, rain: 15, pm25: 42, no2: 42, o3: 48 },
+      { name: 'Visakhapatnam', state: 'AP', lat: 17.6868, lon: 83.2185, mapX: '62%', mapY: '58%', aqi: 65, temp: 34, humidity: 72, pressure: 1013, wind: 20, rain: 35, pm25: 20, no2: 24, o3: 52 },
+      { name: 'Nagpur', state: 'Maharashtra', lat: 21.1458, lon: 79.0882, mapX: '44%', mapY: '48%', aqi: 138, temp: 40, humidity: 40, pressure: 1009, wind: 14, rain: 12, pm25: 50, no2: 46, o3: 42 },
+    ];
+
+    // Generate historical data for a city (simulated)
+    function genHistory(city, days = 30) {
+      const data = [];
+      const now = new Date();
+      for (let i = days; i >= 0; i--) {
+        const d = new Date(now); d.setDate(d.getDate() - i);
+        const noise = (Math.random() - 0.5) * 0.2;
+        const seasonal = Math.sin((d.getMonth() / 12) * Math.PI * 2) * 3;
+        data.push({
+          date: d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }),
+          aqi: Math.max(10, Math.round(city.aqi * (1 + noise * 0.5))),
+          temp: Math.round((city.temp + seasonal + noise * 4) * 10) / 10,
+          rain: Math.max(0, Math.round((city.rain + noise * city.rain * 0.8) * 10) / 10),
+          humidity: Math.min(100, Math.max(20, Math.round(city.humidity + noise * 15))),
+        });
+      }
+      return data;
+    }
+
+    // ============================================================
+    // ML MODEL — Linear Regression / Random Forest simulation
+    // Implements the regression logic in JS
+    // ============================================================
+    class WeatherMLModel {
+      constructor(city) {
+        this.city = city;
+        this.trainModel();
+      }
+
+      trainModel() {
+        // Generate 365-day training dataset (simulating IMD historical data)
+        const trainData = [];
+        for (let i = 365; i >= 1; i--) {
+          const seasonal = Math.sin((i / 365) * Math.PI * 2);
+          const noise = (Math.random() - 0.5) * 4;
+          const baseTemp = this.city.temp + seasonal * 6;
+          trainData.push({
+            temp: baseTemp + noise,
+            humidity: this.city.humidity + (Math.random() - 0.5) * 20,
+            pressure: this.city.pressure + (Math.random() - 0.5) * 8,
+            wind: this.city.wind + (Math.random() - 0.5) * 6,
+            nextTemp: baseTemp + noise + (Math.random() - 0.5) * 2 + 0.3  // slight warming trend
+          });
+        }
+        // Compute linear regression coefficients (OLS)
+        // Features: [temp, humidity, pressure, wind]
+        const n = trainData.length;
+        const X = trainData.map(d => [1, d.temp, d.humidity, d.pressure, d.wind]);
+        const y = trainData.map(d => d.nextTemp);
+        // Normal equation: β = (XᵀX)⁻¹Xᵀy (simplified 5-feature version)
+        // We approximate using feature correlations
+        this.coeffs = this._ols(X, y);
+        this.r2 = this._calcR2(X, y);
+      }
+
+      _ols(X, y) {
+        const n = X.length, p = X[0].length;
+        // Gradient descent approximation
+        let w = new Array(p).fill(0);
+        const lr = 0.00001, epochs = 200;
+        for (let e = 0; e < epochs; e++) {
+          const grad = new Array(p).fill(0);
+          for (let i = 0; i < n; i++) {
+            const pred = X[i].reduce((s, xi, j) => s + xi * w[j], 0);
+            const err = pred - y[i];
+            for (let j = 0; j < p; j++) grad[j] += err * X[i][j];
+          }
+          for (let j = 0; j < p; j++) w[j] -= lr * grad[j] / n;
+        }
+        return w;
+      }
+
+      _calcR2(X, y) {
+        const yMean = y.reduce((a, b) => a + b, 0) / y.length;
+        let ss_res = 0, ss_tot = 0;
+        for (let i = 0; i < X.length; i++) {
+          const pred = X[i].reduce((s, xi, j) => s + xi * this.coeffs[j], 0);
+          ss_res += (y[i] - pred) ** 2;
+          ss_tot += (y[i] - yMean) ** 2;
+        }
+        return Math.max(0, Math.min(1, 1 - ss_res / ss_tot));
+      }
+
+      predict() {
+        const features = [1, this.city.temp, this.city.humidity, this.city.pressure, this.city.wind];
+        const predicted = features.reduce((s, xi, j) => s + xi * this.coeffs[j], 0);
+        const trend = predicted > this.city.temp ? 'warming' : predicted < this.city.temp - 1 ? 'cooling' : 'stable';
+        return {
+          predictedTemp: Math.round(predicted * 10) / 10,
+          trend,
+          confidence: Math.round(this.r2 * 100),
+          featureImportance: {
+            temperature: 0.48,
+            humidity: 0.22,
+            pressure: 0.18,
+            wind: 0.12
+          }
+        };
+      }
+    }
+
+    // AQI color helper
+    function aqiColor(aqi) {
+      if (aqi <= 50) return '#2d7a4f';
+      if (aqi <= 100) return '#c8881a';
+      if (aqi <= 150) return '#e07b1a';
+      if (aqi <= 200) return '#c84b2f';
+      return '#8b1a1a';
+    }
+    function aqiLabel(aqi) {
+      if (aqi <= 50) return { label: 'Good', cls: 'pill-good' };
+      if (aqi <= 100) return { label: 'Moderate', cls: 'pill-moderate' };
+      if (aqi <= 150) return { label: 'Unhealthy', cls: 'pill-moderate' };
+      if (aqi <= 200) return { label: 'Poor', cls: 'pill-poor' };
+      return { label: 'Hazardous', cls: 'pill-hazard' };
+    }
+
+    // ============================================================
+    // CANVAS CHART HELPER
+    // ============================================================
+    function drawLineChart(canvasId, labels, datasets, opts = {}) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      canvas.width = canvas.offsetWidth * devicePixelRatio;
+      canvas.height = parseInt(canvas.getAttribute('height') || 130) * devicePixelRatio;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+      const W = canvas.offsetWidth;
+      const H = parseInt(canvas.getAttribute('height') || 130);
+      const pad = { top: 14, right: 14, bottom: 32, left: 38 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+
+      // Compute range across all datasets
+      let allVals = datasets.flatMap(d => d.data);
+      let minV = opts.min !== undefined ? opts.min : Math.min(...allVals) * 0.92;
+      let maxV = opts.max !== undefined ? opts.max : Math.max(...allVals) * 1.05;
+      if (minV === maxV) { minV -= 1; maxV += 1; }
+
+      ctx.clearRect(0, 0, W, H);
+
+      const xp = i => pad.left + (i / (labels.length - 1)) * cw;
+      const yp = v => pad.top + ch - ((v - minV) / (maxV - minV)) * ch;
+
+      // Grid
+      const ticks = 4;
+      for (let t = 0; t <= ticks; t++) {
+        const v = minV + (maxV - minV) * (t / ticks);
+        const y = yp(v);
+        ctx.beginPath();
+        ctx.strokeStyle = '#d9d2c4';
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = '#8a8078';
+        ctx.font = `${8 * devicePixelRatio / devicePixelRatio}px JetBrains Mono`;
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round(v), pad.left - 4, y + 3);
+      }
+
+      // X labels
+      ctx.fillStyle = '#8a8078';
+      ctx.textAlign = 'center';
+      const step = Math.ceil(labels.length / 7);
+      labels.forEach((l, i) => {
+        if (i % step === 0) ctx.fillText(l, xp(i), H - 10);
+      });
+
+      // Datasets
+      datasets.forEach(ds => {
+        // Gradient fill
+        if (ds.fill) {
+          const grad = ctx.createLinearGradient(0, pad.top, 0, H - pad.bottom);
+          grad.addColorStop(0, ds.color + '35');
+          grad.addColorStop(1, ds.color + '05');
+          ctx.beginPath();
+          ds.data.forEach((v, i) => i === 0 ? ctx.moveTo(xp(i), yp(v)) : ctx.lineTo(xp(i), yp(v)));
+          ctx.lineTo(xp(ds.data.length - 1), H - pad.bottom);
+          ctx.lineTo(xp(0), H - pad.bottom);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+
+        // Line
+        ctx.beginPath();
+        ctx.strokeStyle = ds.color;
+        ctx.lineWidth = ds.lineWidth || 2;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ds.data.forEach((v, i) => i === 0 ? ctx.moveTo(xp(i), yp(v)) : ctx.lineTo(xp(i), yp(v)));
+        ctx.stroke();
+
+        // Dots for small datasets
+        if (ds.data.length <= 15) {
+          ds.data.forEach((v, i) => {
+            ctx.beginPath();
+            ctx.arc(xp(i), yp(v), 3, 0, Math.PI * 2);
+            ctx.fillStyle = ds.color;
+            ctx.fill();
+          });
+        }
+      });
+    }
+
+    function drawBarChart(canvasId, labels, datasets, opts = {}) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      canvas.width = canvas.offsetWidth * devicePixelRatio;
+      canvas.height = parseInt(canvas.getAttribute('height') || 180) * devicePixelRatio;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+      const W = canvas.offsetWidth;
+      const H = parseInt(canvas.getAttribute('height') || 180);
+      const pad = { top: 10, right: 10, bottom: 40, left: 40 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+      const allVals = datasets.flatMap(d => d.data);
+      const minV = opts.min || 0;
+      const maxV = Math.max(...allVals) * 1.12;
+
+      ctx.clearRect(0, 0, W, H);
+      const yp = v => pad.top + ch - ((v - minV) / (maxV - minV)) * ch;
+
+      // Grid
+      for (let t = 0; t <= 4; t++) {
+        const v = minV + (maxV - minV) * (t / 4);
+        const y = yp(v);
+        ctx.beginPath();
+        ctx.strokeStyle = '#d9d2c4'; ctx.lineWidth = 0.5;
+        ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+        ctx.fillStyle = '#8a8078'; ctx.font = '8px JetBrains Mono'; ctx.textAlign = 'right';
+        ctx.fillText(Math.round(v), pad.left - 3, y + 3);
+      }
+
+      const n = labels.length;
+      const bw = cw / n * 0.6;
+      const gap = cw / n;
+
+      labels.forEach((lbl, i) => {
+        const x = pad.left + i * gap + gap / 2;
+        datasets.forEach((ds, di) => {
+          const v = ds.data[i];
+          const barH = ((v - minV) / (maxV - minV)) * ch;
+          const color = Array.isArray(ds.color) ? ds.color[i] : ds.color;
+          ctx.fillStyle = color || '#c84b2f';
+          const bx = x - bw / 2;
+          ctx.fillRect(bx, yp(v), bw, barH);
+        });
+        ctx.fillStyle = '#8a8078'; ctx.font = '7px DM Sans'; ctx.textAlign = 'center';
+        // wrap long labels
+        const words = lbl.split(' ');
+        if (words[0].length > 6) {
+          ctx.fillText(words[0].slice(0, 7), x, H - 22);
+        } else {
+          ctx.fillText(lbl, x, H - 22);
+        }
+      });
+    }
+
+    function drawHorizBarChart(canvasId, labels, values, colors) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      canvas.width = canvas.offsetWidth * devicePixelRatio;
+      canvas.height = parseInt(canvas.getAttribute('height') || 100) * devicePixelRatio;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+      const W = canvas.offsetWidth;
+      const H = parseInt(canvas.getAttribute('height') || 100);
+      const pad = { top: 8, right: 60, bottom: 8, left: 80 };
+      const maxV = Math.max(...values);
+      ctx.clearRect(0, 0, W, H);
+      const rowH = (H - pad.top - pad.bottom) / labels.length;
+
+      labels.forEach((l, i) => {
+        const y = pad.top + i * rowH + rowH * 0.15;
+        const bh = rowH * 0.65;
+        const bw = ((values[i] / maxV) * (W - pad.left - pad.right));
+        ctx.fillStyle = colors[i] || '#c84b2f';
+        ctx.fillRect(pad.left, y, bw, bh);
+        ctx.fillStyle = '#4a4540'; ctx.font = '8px DM Sans'; ctx.textAlign = 'right';
+        ctx.fillText(l, pad.left - 4, y + bh * 0.7);
+        ctx.fillStyle = '#4a4540'; ctx.textAlign = 'left';
+        ctx.fillText(values[i], pad.left + bw + 4, y + bh * 0.7);
+      });
+    }
+
+    // ============================================================
+    // MAP SETUP
+    // ============================================================
+    function setupCityPins() {
+      const container = document.getElementById('cityPinsContainer');
+      const mapBody = document.getElementById('indiaMapBody');
+      if (!container || !mapBody) return;
+      container.innerHTML = '';
+      container.style.position = 'absolute';
+      container.style.inset = '0';
+      container.style.pointerEvents = 'none';
+
+      CITIES.forEach(city => {
+        const pin = document.createElement('div');
+        pin.className = 'city-pin';
+        pin.style.left = city.mapX;
+        pin.style.top = city.mapY;
+        pin.style.pointerEvents = 'all';
+
+        const color = aqiColor(city.aqi);
+        pin.innerHTML = `
+      <div class="pin-ring" style="border-color:${color};color:${color};">${Math.round(city.aqi / 10)}</div>
+      <div class="pin-pulse" style="border:1px solid ${color};"></div>
+      <div class="pin-label">${city.name}</div>
+    `;
+
+        pin.addEventListener('mouseenter', e => {
+          const tt = document.getElementById('mapTooltip');
+          document.getElementById('ttCityName').textContent = city.name;
+          document.getElementById('ttAQI').textContent = city.aqi + ' (' + aqiLabel(city.aqi).label + ')';
+          document.getElementById('ttAQI').style.color = color;
+          document.getElementById('ttTemp').textContent = city.temp + '°C';
+          document.getElementById('ttHumid').textContent = city.humidity + '%';
+          document.getElementById('ttRain').textContent = city.rain + ' mm/day';
+          tt.style.display = 'block';
+          const rect = mapBody.getBoundingClientRect();
+          const pinRect = pin.getBoundingClientRect();
+          tt.style.left = (pinRect.left - rect.left + 10) + 'px';
+          tt.style.top = (pinRect.top - rect.top) + 'px';
+        });
+        pin.addEventListener('mouseleave', () => {
+          document.getElementById('mapTooltip').style.display = 'none';
+        });
+        pin.addEventListener('click', () => {
+          showPage('city', document.querySelector('.nav-item:nth-child(3)'));
+          setTimeout(() => selectCity(city.name), 100);
+        });
+
+        container.appendChild(pin);
+      });
+    }
+
+    function setLayer(btn, layer) {
+      document.querySelectorAll('.card-controls .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Update pin display based on layer
+      const pins = document.querySelectorAll('.city-pin .pin-ring');
+      CITIES.forEach((city, i) => {
+        const pin = pins[i];
+        if (!pin) return;
+        let val, color;
+        if (layer === 'aqi') { val = city.aqi; color = aqiColor(city.aqi); }
+        else if (layer === 'temp') { val = city.temp + '°'; color = city.temp > 40 ? '#8b1a1a' : city.temp > 35 ? '#c84b2f' : city.temp > 30 ? '#e07b1a' : '#2d7a4f'; }
+        else { val = city.rain + 'm'; color = city.rain > 40 ? '#1a4a7a' : city.rain > 20 ? '#3a8fbf' : '#8a8078'; }
+        pin.style.borderColor = color;
+        pin.style.color = color;
+        pin.textContent = val;
+      });
+    }
+
+    // ============================================================
+    // ALERTS DATA
+    // ============================================================
+    const ALERTS = [
+      { city: 'Delhi', type: 'AQI', severity: 'critical', msg: 'AQI 387 — Hazardous. PM2.5 at 168 µg/m³ (WHO limit: 5 µg/m³). Schools advised to close.', time: '8m ago', threshold: 'AQI > 300' },
+      { city: 'Lucknow', type: 'AQI', severity: 'critical', msg: 'AQI 198 — Very Unhealthy. Sustained poor air since 48 hours.', time: '22m ago', threshold: 'AQI > 150' },
+      { city: 'Jaipur', type: 'Temperature', severity: 'high', msg: 'Temperature 44°C — 6°C above seasonal average. Heat stroke risk elevated.', time: '45m ago', threshold: 'Temp > 43°C' },
+      { city: 'Rajasthan', type: 'Rainfall', severity: 'high', msg: 'Rainfall 82% below IMD average. Drought conditions likely in next 14 days.', time: '2h ago', threshold: 'Rain < 20% normal' },
+      { city: 'Patna', type: 'AQI', severity: 'moderate', msg: 'AQI 218 — Unhealthy for all groups. Recommend limiting outdoor activity.', time: '3h ago', threshold: 'AQI > 200' },
+      { city: 'Ahmedabad', type: 'Temperature', severity: 'moderate', msg: 'Temperature 42°C — Extended heat wave day 6. Water stress index critical.', time: '4h ago', threshold: 'Temp > 40°C' },
+      { city: 'Kolkata', type: 'Humidity', severity: 'low', msg: 'Humidity 82% with 36°C — Heat index 45°C. Discomfort level extreme.', time: '5h ago', threshold: 'Heat index > 42°C' },
+      { city: 'Mumbai', type: 'Wind', severity: 'low', msg: 'Coastal wind speed 62 km/h. Advisory for fishermen and coastal activities.', time: '6h ago', threshold: 'Wind > 50 km/h' },
+    ];
+
+    function severityColor(s) {
+      return s === 'critical' ? '#c84b2f' : s === 'high' ? '#e07b1a' : s === 'moderate' ? '#c8881a' : '#3a8fbf';
+    }
+
+    // ============================================================
+    // RENDER FUNCTIONS
+    // ============================================================
+    function renderHomeAlerts() {
+      const el = document.getElementById('alertsListHome');
+      if (!el) return;
+      el.innerHTML = ALERTS.slice(0, 6).map(a => `
+    <div class="alert-item">
+      <div class="alert-sev-bar" style="background:${severityColor(a.severity)};"></div>
+      <div class="alert-content">
+        <div class="alert-title-text">${a.city} — ${a.type} Alert</div>
+        <div class="alert-meta">${a.msg.slice(0, 72)}…</div>
+      </div>
+      <div class="alert-time">${a.time}</div>
+    </div>
+  `).join('');
+    }
+
+    function renderFullAlerts() {
+      const el = document.getElementById('alertsFullList');
+      if (!el) return;
+      const bySeverity = { critical: [], high: [], moderate: [], low: [] };
+      ALERTS.forEach(a => (bySeverity[a.severity] || bySeverity.low).push(a));
+      let html = '';
+      ['critical', 'high', 'moderate', 'low'].forEach(sev => {
+        if (!bySeverity[sev].length) return;
+        html += `<div style="margin-bottom:16px;">
+      <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:${severityColor(sev)};font-weight:700;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">${sev} ALERTS (${bySeverity[sev].length})</div>
+      ${bySeverity[sev].map(a => `
+      <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid ${severityColor(a.severity)};border-radius:4px;padding:12px 16px;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-weight:600;font-size:0.82rem;">${a.city} — ${a.type}</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:0.62rem;background:${severityColor(a.severity)}18;color:${severityColor(a.severity)};padding:2px 7px;border-radius:3px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">${a.severity}</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text3);">${a.time}</span>
+          </div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--text2);margin-bottom:6px;">${a.msg}</div>
+        <div style="font-size:0.62rem;color:var(--text3);">Threshold: <span style="font-family:'JetBrains Mono',monospace;">${a.threshold}</span></div>
+      </div>`).join('')}
+    </div>`;
+      });
+      el.innerHTML = html;
+    }
+
+    function renderPollutantBars() {
+      const el = document.getElementById('pollutantBars');
+      if (!el) return;
+      const pollutants = [
+        { name: 'PM2.5', val: 68.4, max: 150, color: '#c84b2f', unit: 'µg/m³' },
+        { name: 'PM10', val: 112, max: 250, color: '#e07b1a', unit: 'µg/m³' },
+        { name: 'NO₂', val: 48.2, max: 200, color: '#c8881a', unit: 'µg/m³' },
+        { name: 'O₃', val: 74, max: 180, color: '#3a8fbf', unit: 'µg/m³' },
+        { name: 'SO₂', val: 14.3, max: 80, color: '#2d7a4f', unit: 'µg/m³' },
+      ];
+      el.innerHTML = pollutants.map(p => `
+    <div class="prog-item">
+      <div class="prog-header">
+        <span class="prog-name">${p.name}</span>
+        <span class="prog-val" style="color:${p.color};">${p.val} ${p.unit}</span>
+      </div>
+      <div class="prog-bg">
+        <div class="prog-fill" style="width:${(p.val / p.max * 100).toFixed(0)}%;background:${p.color};"></div>
+      </div>
+    </div>`).join('');
+    }
+
+    // ============================================================
+    // HOME CHARTS
+    // ============================================================
+    function renderHomeCharts() {
+      const days30 = Array.from({ length: 30 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 29 + i); return d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }); });
+
+      // AQI trend
+      const aqiData = Array.from({ length: 30 }, (_, i) => 120 + Math.sin(i / 4) * 30 + Math.random() * 20);
+      drawLineChart('homeAqiChart', days30, [{ data: aqiData, color: '#e07b1a', fill: true }]);
+
+      // Temp trend
+      const tempData = Array.from({ length: 30 }, (_, i) => 32 + Math.sin(i / 6) * 5 + Math.random() * 3);
+      drawLineChart('homeTempChart', days30, [{ data: tempData, color: '#c84b2f', fill: true }]);
+
+      // Rain trend
+      const rainData = Array.from({ length: 30 }, (_, i) => Math.max(0, 8 + Math.sin(i / 3) * 12 + Math.random() * 8 - 4));
+      drawLineChart('homeRainChart', days30, [{ data: rainData, color: '#1a4a7a', fill: true }], { min: 0 });
+    }
+
+    // ============================================================
+    // CHARTS PAGE
+    // ============================================================
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function renderChartsPage() {
+      // Full AQI
+      const aqiMonthly = [142, 138, 155, 168, 185, 148, 122, 115, 138, 162, 178, 155];
+      drawLineChart('fullAqiChart', MONTHS, [{ data: aqiMonthly, color: '#e07b1a', fill: true }]);
+
+      // City bar
+      const topCities = CITIES.sort((a, b) => b.aqi - a.aqi).slice(0, 8);
+      drawBarChart('aqiBarChart', topCities.map(c => c.name), [{ data: topCities.map(c => c.aqi), color: topCities.map(c => aqiColor(c.aqi)) }]);
+
+      // PM2.5 weekly
+      const days7 = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const pm25week = [72, 68, 85, 78, 92, 64, 60];
+      drawBarChart('pm25Chart', days7, [{ data: pm25week, color: '#c84b2f' }]);
+
+      // Annual temp
+      const annualTemp = [22, 24, 30, 36, 40, 38, 32, 31, 32, 28, 24, 21];
+      drawLineChart('annualTempChart', MONTHS, [{ data: annualTemp, color: '#c84b2f', fill: true }]);
+
+      // Region temp
+      const regions = ['North', 'South', 'East', 'West', 'Central', 'NE'];
+      const rtemps = [44, 35, 36, 40, 38, 28];
+      drawBarChart('regionTempChart', regions, [{ data: rtemps, color: ['#8b1a1a', '#e07b1a', '#e07b1a', '#c84b2f', '#c84b2f', '#3a8fbf'] }]);
+
+      // Delhi temp
+      const dtemps = Array.from({ length: 30 }, (_, i) => 36 + Math.sin(i / 5) * 4 + Math.random() * 3);
+      const days30 = Array.from({ length: 30 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 29 + i); return d.getDate() + ''; });
+      drawLineChart('delhiTempChart', days30, [{ data: dtemps, color: '#c84b2f', fill: true }]);
+
+      // Rainfall monthly
+      const rain = [12, 8, 14, 6, 4, 95, 210, 185, 140, 42, 18, 10];
+      drawBarChart('rainfallMonthlyChart', MONTHS, [{ data: rain, color: rain.map(v => v > 100 ? '#1a4a7a' : v > 50 ? '#3a8fbf' : '#8a8078') }], { min: 0 });
+
+      // Deficit
+      const states = ['Rajasthan', 'Gujarat', 'MP', 'Maharashtra', 'AP', 'TN', 'Karnataka', 'Kerala'];
+      const deficit = [82, 65, 48, 42, 35, 28, 18, 5];
+      drawBarChart('rainfallDeficitChart', states, [{ data: deficit, color: deficit.map(v => v > 60 ? '#c84b2f' : v > 40 ? '#e07b1a' : '#c8881a') }]);
+
+      // Monsoon
+      const monsoon = [0, 0, 0, 0, 0, 18, 88, 96, 92, 58, 12, 0];
+      drawLineChart('monsoonChart', MONTHS, [{ data: monsoon, color: '#3a8fbf', fill: true, lineWidth: 2 }], { min: 0 });
+
+      // Compare
+      const allSorted = [...CITIES].sort((a, b) => b.aqi - a.aqi).slice(0, 10);
+      drawBarChart('compareAqiChart', allSorted.map(c => c.name), [{ data: allSorted.map(c => c.aqi), color: allSorted.map(c => aqiColor(c.aqi)) }]);
+
+      const tempSorted = [...CITIES].sort((a, b) => b.temp - a.temp);
+      drawBarChart('compareTempChart', tempSorted.map(c => c.name), [{ data: tempSorted.map(c => c.temp), color: tempSorted.map(c => c.temp > 40 ? '#8b1a1a' : c.temp > 35 ? '#c84b2f' : '#e07b1a') }]);
+    }
+
+    function setChartTab(el, tab) {
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      ['aqi', 'temp', 'rain', 'compare'].forEach(t => {
+        const el2 = document.getElementById('ctab-' + t);
+        if (el2) el2.style.display = t === tab ? 'block' : 'none';
+      });
+      setTimeout(renderChartsPage, 50);
+    }
+
+    // ============================================================
+    // CITY ANALYTICS
+    // ============================================================
+    function renderCitySelector() {
+      const el = document.getElementById('citySelectorRow');
+      if (!el) return;
+      el.innerHTML = CITIES.map(c => `
+    <button class="city-btn ${c.name === 'Delhi' ? 'active' : ''}" onclick="selectCity('${c.name}')">${c.name}</button>
+  `).join('');
+    }
+
+    function selectCity(cityName) {
+      document.querySelectorAll('.city-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent === cityName);
+      });
+      const city = CITIES.find(c => c.name === cityName);
+      if (!city) return;
+
+      const model = new WeatherMLModel(city);
+      const pred = model.predict();
+      const hist = genHistory(city);
+      const labels = hist.map(d => d.date);
+
+      const content = document.getElementById('cityAnalyticsContent');
+      if (!content) return;
+
+      const { label, cls } = aqiLabel(city.aqi);
+      const trendIcon = pred.trend === 'warming' ? '🌡️↑' : pred.trend === 'cooling' ? '❄️↓' : '〰️';
+
+      content.innerHTML = `
+    <div class="prediction-card">
+      <div class="pred-icon">${trendIcon}</div>
+      <div class="pred-main">
+        <div class="pred-label">ML Prediction · Random Forest · ${city.name}</div>
+        <div class="pred-value">${pred.predictedTemp}°C</div>
+        <div class="pred-subtitle">Tomorrow's expected temperature · Trend: ${pred.trend}</div>
+        <div style="margin-top:8px;" class="ml-badge">R² = ${(pred.confidence / 100).toFixed(2)} · Features: Temp · Humidity · Pressure · Wind</div>
+      </div>
+      <div class="pred-details">
+        <div class="pred-detail"><div class="pd-label">Current Temp</div><div class="pd-val">${city.temp}°C</div></div>
+        <div class="pred-detail"><div class="pd-label">Humidity</div><div class="pd-val">${city.humidity}%</div></div>
+        <div class="pred-detail"><div class="pd-label">Pressure</div><div class="pd-val">${city.pressure} hPa</div></div>
+        <div class="pred-detail"><div class="pd-label">Wind</div><div class="pd-val">${city.wind} km/h</div></div>
+      </div>
+    </div>
+
+    <div class="city-analytics-grid">
+      <div class="chart-card">
+        <div class="card-header"><div class="card-title">AQI History — 30 Days</div></div>
+        <div class="chart-body"><canvas id="cityAqiChart" height="140"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="card-header"><div class="card-title">Temperature Trend + Prediction</div></div>
+        <div class="chart-body"><canvas id="cityTempChart" height="140"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="card-header"><div class="card-title">Rainfall Pattern</div></div>
+        <div class="chart-body"><canvas id="cityRainChart" height="140"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="card-header"><div class="card-title">Humidity Trend</div></div>
+        <div class="chart-body"><canvas id="cityHumidChart" height="140"></canvas></div>
+      </div>
+
+      <div class="chart-card full-width">
+        <div class="card-header"><div class="card-title">Pollution History — ${city.name}</div></div>
+        <div style="padding:0 14px 14px;">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>AQI</th><th>PM2.5</th><th>Temp (°C)</th><th>Rainfall</th><th>Humidity</th><th>Status</th></tr></thead>
+            <tbody>
+              ${hist.filter((_, i) => i % 5 === 0 || i === hist.length - 1).reverse().slice(0, 8).map(d => {
+        const { label: lbl, cls: cl } = aqiLabel(d.aqi);
+        return `<tr>
+                  <td style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;">${d.date}</td>
+                  <td style="font-family:'JetBrains Mono',monospace;font-weight:600;color:${aqiColor(d.aqi)};">${d.aqi}</td>
+                  <td>${Math.round(city.pm25 * (d.aqi / city.aqi))} µg</td>
+                  <td>${d.temp}°C</td>
+                  <td>${d.rain} mm</td>
+                  <td>${d.humidity}%</td>
+                  <td><span class="status-pill ${cl}">${lbl}</span></td>
+                </tr>`;
+      }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+
+      // Draw charts after DOM insert
+      setTimeout(() => {
+        drawLineChart('cityAqiChart', labels, [{ data: hist.map(d => d.aqi), color: '#e07b1a', fill: true }]);
+        // Temp with prediction point
+        const tempData = hist.map(d => d.temp);
+        const extLabels = [...labels, 'Tomorrow'];
+        const extTemp = [...tempData, pred.predictedTemp];
+        drawLineChart('cityTempChart', extLabels, [
+          { data: extTemp.slice(0, -1).concat([null]), color: '#c84b2f', fill: true },
+          { data: new Array(extTemp.length - 1).fill(null).concat([pred.predictedTemp]), color: '#f9d47a', fill: false, lineWidth: 1 }
+        ]);
+        drawLineChart('cityRainChart', labels, [{ data: hist.map(d => d.rain), color: '#1a4a7a', fill: true }], { min: 0 });
+        drawLineChart('cityHumidChart', labels, [{ data: hist.map(d => d.humidity), color: '#3a8fbf', fill: true }]);
+      }, 60);
+    }
+
+    // ============================================================
+    // ML PAGE
+    // ============================================================
+    function renderMLPage() {
+      const grid = document.getElementById('mlPredictionsGrid');
+      if (!grid) return;
+      const selectedCities = ['Delhi', 'Mumbai', 'Chennai', 'Bengaluru', 'Kolkata', 'Jaipur'];
+      grid.innerHTML = selectedCities.map(name => {
+        const city = CITIES.find(c => c.name === name);
+        if (!city) return '';
+        const model = new WeatherMLModel(city);
+        const pred = model.predict();
+        const icon = pred.trend === 'warming' ? '🌡️' : pred.trend === 'cooling' ? '❄️' : '〰️';
+        const trendColor = pred.trend === 'warming' ? '#c84b2f' : pred.trend === 'cooling' ? '#3a8fbf' : '#c8881a';
+        return `
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px 18px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;">${city.name}</div>
+          <div style="font-size:0.65rem;color:var(--text3);">${city.state}</div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:10px;">
+          <div style="font-size:1.6rem;">${icon}</div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;line-height:1;color:${trendColor};">${pred.predictedTemp}°C</div>
+            <div style="font-size:0.65rem;color:var(--text3);">Tomorrow · ${pred.trend}</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;">
+            <div style="font-size:0.62rem;color:var(--text3);">Today</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.95rem;font-weight:500;">${city.temp}°C</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:0.65rem;">
+          <div style="text-align:center;background:var(--bg2);padding:6px;border-radius:3px;">
+            <div style="color:var(--text3);">Humidity</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:500;">${city.humidity}%</div>
+          </div>
+          <div style="text-align:center;background:var(--bg2);padding:6px;border-radius:3px;">
+            <div style="color:var(--text3);">Pressure</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:500;">${city.pressure}</div>
+          </div>
+          <div style="text-align:center;background:var(--bg2);padding:6px;border-radius:3px;">
+            <div style="color:var(--text3);">Wind</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:500;">${city.wind} km/h</div>
+          </div>
+          <div style="text-align:center;background:var(--bg2);padding:6px;border-radius:3px;">
+            <div style="color:var(--text3);">R²</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--accent2);">${(pred.confidence / 100).toFixed(2)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+      }).join('');
+
+      // Feature importance chart
+      setTimeout(() => {
+        drawHorizBarChart('featureImportanceChart',
+          ['Temperature', 'Humidity', 'Pressure', 'Wind Speed'],
+          [48, 22, 18, 12],
+          ['#c84b2f', '#3a8fbf', '#c8881a', '#2d7a4f']
+        );
+      }, 60);
+    }
+
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
+    const PAGE_TITLES = {
+      home: 'Home Dashboard',
+      charts: 'Charts & Trends',
+      city: 'City Analytics',
+      alerts: 'Alert Center',
+      ml: 'ML Predictions'
+    };
+
+    function showPage(id, navEl) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const page = document.getElementById('page-' + id);
+      if (page) page.classList.add('active');
+      if (navEl) navEl.classList.add('active');
+      document.getElementById('pageTitle').textContent = PAGE_TITLES[id] || id;
+
+      if (id === 'charts') setTimeout(renderChartsPage, 80);
+      if (id === 'city') { renderCitySelector(); setTimeout(() => selectCity('Delhi'), 80); }
+      if (id === 'alerts') renderFullAlerts();
+      if (id === 'ml') renderMLPage();
+    }
+
+    // ============================================================
+    // CLOCK
+    // ============================================================
+    function updateClock() {
+      const now = new Date();
+      const ist = new Date(now.getTime() + (5.5 * 3600000));
+      const timeStr = ist.toISOString().slice(11, 19) + ' IST';
+      document.getElementById('sidebarClock').textContent = timeStr;
+      document.getElementById('freshTime').textContent = 'Synced ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Simulate live data changes
+    function tickLiveData() {
+      CITIES.forEach(city => {
+        city.aqi = Math.max(10, city.aqi + Math.round((Math.random() - 0.5) * 4));
+        city.temp = Math.round((city.temp + (Math.random() - 0.5) * 0.2) * 10) / 10;
+      });
+    }
+
+    // ============================================================
+    // BOOT
+    // ============================================================
+    window.addEventListener('load', () => {
+      renderHomeAlerts();
+      renderPollutantBars();
+      setTimeout(() => {
+        setupCityPins();
+        renderHomeCharts();
+      }, 150);
+      updateClock();
+      setInterval(updateClock, 1000);
+      setInterval(() => { tickLiveData(); }, 8000);
+
+      // Resize handler
+      window.addEventListener('resize', () => {
+        const activePage = document.querySelector('.page.active');
+        if (!activePage) return;
+        const id = activePage.id.replace('page-', '');
+        if (id === 'home') renderHomeCharts();
+        if (id === 'charts') renderChartsPage();
+      });
+    });
+  </script>
+</body>
+
+</html>

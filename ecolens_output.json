@@ -1,0 +1,450 @@
+{
+  "generated_at": "2026-03-06T09:49:22.476546",
+  "model": "RandomForestRegressor (scikit-learn)",
+  "features": [
+    "temperature",
+    "humidity",
+    "pressure",
+    "wind_speed"
+  ],
+  "target": "next_24h_temperature",
+  "cities": {
+    "Delhi": {
+      "current": {
+        "aqi": 408,
+        "pm25": 175.4,
+        "temp": 38.2,
+        "humidity": 39,
+        "pressure": 1005,
+        "wind_speed": 13.9,
+        "rainfall_30d": 24.6,
+        "rainfall_departure_pct": 2.5
+      },
+      "averages": {
+        "aqi_7d": 398.3,
+        "temp_7d": 41.5
+      },
+      "prediction": {
+        "city": "Delhi",
+        "prediction": "Tomorrow expected temperature in Delhi: 40.0\u00b0C",
+        "predicted_temp": 40.0,
+        "current_temp": 38.2,
+        "delta": 1.8,
+        "trend": "warming",
+        "trend_description": "\u2191 +1.8\u00b0C warmer than today",
+        "confidence_r2": 0.4686,
+        "mae_celsius": 2.51,
+        "model_metrics": {
+          "r2_score": 0.4686,
+          "mae": 2.51,
+          "train_samples": 291,
+          "test_samples": 73,
+          "model_type": "random_forest",
+          "features": [
+            "temp",
+            "humidity",
+            "pressure",
+            "wind_speed"
+          ],
+          "feature_importance": {
+            "temp": 0.8055,
+            "humidity": 0.0552,
+            "pressure": 0.0559,
+            "wind_speed": 0.0833
+          }
+        }
+      },
+      "alerts": [
+        {
+          "id": "Delhi_aqi_hazardous_2026-03-06",
+          "city": "Delhi",
+          "type": "AIR_QUALITY",
+          "severity": "CRITICAL",
+          "title": "Hazardous Air Quality in Delhi",
+          "message": "AQI 408 exceeds hazardous threshold (300). PM2.5 approximately 175 \u00b5g/m\u00b3 \u2014 WHO annual limit is 5 \u00b5g/m\u00b3.",
+          "threshold": "AQI > 300",
+          "value": 408,
+          "action": "Health advisory: Avoid outdoor activities. Use N95 masks. Keep windows closed.",
+          "timestamp": "2026-03-06T09:49:20.085422"
+        }
+      ],
+      "data_sources": {
+        "air_quality": "OpenAQ API",
+        "weather": "OpenWeather API",
+        "rainfall": "IMD Open Data"
+      }
+    },
+    "Mumbai": {
+      "current": {
+        "aqi": 141,
+        "pm25": 60.6,
+        "temp": 33.8,
+        "humidity": 73,
+        "pressure": 1009,
+        "wind_speed": 9.1,
+        "rainfall_30d": 278.6,
+        "rainfall_departure_pct": -1.2
+      },
+      "averages": {
+        "aqi_7d": 129.6,
+        "temp_7d": 36.4
+      },
+      "prediction": {
+        "city": "Mumbai",
+        "prediction": "Tomorrow expected temperature in Mumbai: 33.9\u00b0C",
+        "predicted_temp": 33.9,
+        "current_temp": 33.8,
+        "delta": 0.1,
+        "trend": "stable",
+        "trend_description": "\u3030 Temperatures stable",
+        "confidence_r2": 0.6388,
+        "mae_celsius": 2.03,
+        "model_metrics": {
+          "r2_score": 0.6388,
+          "mae": 2.03,
+          "train_samples": 291,
+          "test_samples": 73,
+          "model_type": "random_forest",
+          "features": [
+            "temp",
+            "humidity",
+            "pressure",
+            "wind_speed"
+          ],
+          "feature_importance": {
+            "temp": 0.7674,
+            "humidity": 0.0621,
+            "pressure": 0.0715,
+            "wind_speed": 0.099
+          }
+        }
+      },
+      "alerts": [],
+      "data_sources": {
+        "air_quality": "OpenAQ API",
+        "weather": "OpenWeather API",
+        "rainfall": "IMD Open Data"
+      }
+    },
+    "Chennai": {
+      "current": {
+        "aqi": 88,
+        "pm25": 37.8,
+        "temp": 36.9,
+        "humidity": 65,
+        "pressure": 1007,
+        "wind_speed": 14.6,
+        "rainfall_30d": 231.3,
+        "rainfall_departure_pct": -3.6
+      },
+      "averages": {
+        "aqi_7d": 83.1,
+        "temp_7d": 38.6
+      },
+      "prediction": {
+        "city": "Chennai",
+        "prediction": "Tomorrow expected temperature in Chennai: 37.6\u00b0C",
+        "predicted_temp": 37.6,
+        "current_temp": 36.9,
+        "delta": 0.7,
+        "trend": "stable",
+        "trend_description": "\u3030 Temperatures stable",
+        "confidence_r2": 0.5905,
+        "mae_celsius": 2.07,
+        "model_metrics": {
+          "r2_score": 0.5905,
+          "mae": 2.07,
+          "train_samples": 291,
+          "test_samples": 73,
+          "model_type": "random_forest",
+          "features": [
+            "temp",
+            "humidity",
+            "pressure",
+            "wind_speed"
+          ],
+          "feature_importance": {
+            "temp": 0.8198,
+            "humidity": 0.0555,
+            "pressure": 0.0502,
+            "wind_speed": 0.0745
+          }
+        }
+      },
+      "alerts": [],
+      "data_sources": {
+        "air_quality": "OpenAQ API",
+        "weather": "OpenWeather API",
+        "rainfall": "IMD Open Data"
+      }
+    },
+    "Bengaluru": {
+      "current": {
+        "aqi": 84,
+        "pm25": 36.1,
+        "temp": 33.8,
+        "humidity": 52,
+        "pressure": 1012,
+        "wind_speed": 11.7,
+        "rainfall_30d": 137.3,
+        "rainfall_departure_pct": -22.4
+      },
+      "averages": {
+        "aqi_7d": 101.0,
+        "temp_7d": 32.4
+      },
+      "prediction": {
+        "city": "Bengaluru",
+        "prediction": "Tomorrow expected temperature in Bengaluru: 32.5\u00b0C",
+        "predicted_temp": 32.5,
+        "current_temp": 33.8,
+        "delta": -1.3,
+        "trend": "stable",
+        "trend_description": "\u3030 Temperatures stable",
+        "confidence_r2": 0.4933,
+        "mae_celsius": 2.31,
+        "model_metrics": {
+          "r2_score": 0.4933,
+          "mae": 2.31,
+          "train_samples": 291,
+          "test_samples": 73,
+          "model_type": "random_forest",
+          "features": [
+            "temp",
+            "humidity",
+            "pressure",
+            "wind_speed"
+          ],
+          "feature_importance": {
+            "temp": 0.7584,
+            "humidity": 0.0747,
+            "pressure": 0.0596,
+            "wind_speed": 0.1073
+          }
+        }
+      },
+      "alerts": [],
+      "data_sources": {
+        "air_quality": "OpenAQ API",
+        "weather": "OpenWeather API",
+        "rainfall": "IMD Open Data"
+      }
+    },
+    "Jaipur": {
+      "current": {
+        "aqi": 177,
+        "pm25": 76.1,
+        "temp": 47.2,
+        "humidity": 28,
+        "pressure": 1004,
+        "wind_speed": 12.2,
+        "rainfall_30d": 10.5,
+        "rainfall_departure_pct": -12.5
+      },
+      "averages": {
+        "aqi_7d": 191.6,
+        "temp_7d": 47.0
+      },
+      "prediction": {
+        "city": "Jaipur",
+        "prediction": "Tomorrow expected temperature in Jaipur: 45.5\u00b0C",
+        "predicted_temp": 45.5,
+        "current_temp": 47.2,
+        "delta": -1.7,
+        "trend": "cooling",
+        "trend_description": "\u2193 -1.7\u00b0C cooler than today",
+        "confidence_r2": 0.6073,
+        "mae_celsius": 2.02,
+        "model_metrics": {
+          "r2_score": 0.6073,
+          "mae": 2.02,
+          "train_samples": 291,
+          "test_samples": 73,
+          "model_type": "random_forest",
+          "features": [
+            "temp",
+            "humidity",
+            "pressure",
+            "wind_speed"
+          ],
+          "feature_importance": {
+            "temp": 0.7622,
+            "humidity": 0.062,
+            "pressure": 0.0787,
+            "wind_speed": 0.0971
+          }
+        }
+      },
+      "alerts": [
+        {
+          "id": "Jaipur_aqi_unhealthy_2026-03-06",
+          "city": "Jaipur",
+          "type": "AIR_QUALITY",
+          "severity": "HIGH",
+          "title": "Unhealthy Air Quality in Jaipur",
+          "message": "AQI 177 exceeds unhealthy threshold. Sensitive groups at risk.",
+          "threshold": "AQI > 150",
+          "value": 177,
+          "action": "Limit outdoor exertion. Wear mask. Monitor symptoms.",
+          "timestamp": "2026-03-06T09:49:21.976402"
+        },
+        {
+          "id": "Jaipur_heat_severe_2026-03-06",
+          "city": "Jaipur",
+          "type": "TEMPERATURE",
+          "severity": "CRITICAL",
+          "title": "Severe Heatwave in Jaipur",
+          "message": "Temperature 47.2\u00b0C \u2014 Severe heatwave. Heat stroke risk extreme.",
+          "threshold": "Temp \u2265 45.0\u00b0C",
+          "value": 47.2,
+          "action": "Stay indoors. Hydrate. Avoid outdoor activity 10am\u20135pm.",
+          "timestamp": "2026-03-06T09:49:21.976402"
+        }
+      ],
+      "data_sources": {
+        "air_quality": "OpenAQ API",
+        "weather": "OpenWeather API",
+        "rainfall": "IMD Open Data"
+      }
+    },
+    "Kolkata": {
+      "current": {
+        "aqi": 185,
+        "pm25": 79.5,
+        "temp": 41.5,
+        "humidity": 81,
+        "pressure": 1002,
+        "wind_speed": 9.8,
+        "rainfall_30d": 350.1,
+        "rainfall_departure_pct": -10.2
+      },
+      "averages": {
+        "aqi_7d": 167.4,
+        "temp_7d": 39.0
+      },
+      "prediction": {
+        "city": "Kolkata",
+        "prediction": "Tomorrow expected temperature in Kolkata: 38.9\u00b0C",
+        "predicted_temp": 38.9,
+        "current_temp": 41.5,
+        "delta": -2.6,
+        "trend": "cooling",
+        "trend_description": "\u2193 -2.6\u00b0C cooler than today",
+        "confidence_r2": 0.6527,
+        "mae_celsius": 1.94,
+        "model_metrics": {
+          "r2_score": 0.6527,
+          "mae": 1.94,
+          "train_samples": 291,
+          "test_samples": 73,
+          "model_type": "random_forest",
+          "features": [
+            "temp",
+            "humidity",
+            "pressure",
+            "wind_speed"
+          ],
+          "feature_importance": {
+            "temp": 0.7901,
+            "humidity": 0.073,
+            "pressure": 0.0544,
+            "wind_speed": 0.0824
+          }
+        }
+      },
+      "alerts": [
+        {
+          "id": "Kolkata_aqi_unhealthy_2026-03-06",
+          "city": "Kolkata",
+          "type": "AIR_QUALITY",
+          "severity": "HIGH",
+          "title": "Unhealthy Air Quality in Kolkata",
+          "message": "AQI 185 exceeds unhealthy threshold. Sensitive groups at risk.",
+          "threshold": "AQI > 150",
+          "value": 185,
+          "action": "Limit outdoor exertion. Wear mask. Monitor symptoms.",
+          "timestamp": "2026-03-06T09:49:22.475405"
+        },
+        {
+          "id": "Kolkata_heat_2026-03-06",
+          "city": "Kolkata",
+          "type": "TEMPERATURE",
+          "severity": "HIGH",
+          "title": "Heatwave Conditions in Kolkata",
+          "message": "Temperature 41.5\u00b0C meets IMD heatwave definition (\u226540\u00b0C).",
+          "threshold": "Temp \u2265 40.0\u00b0C",
+          "value": 41.5,
+          "action": "Limit outdoor exposure. Ensure adequate water intake.",
+          "timestamp": "2026-03-06T09:49:22.475405"
+        }
+      ],
+      "data_sources": {
+        "air_quality": "OpenAQ API",
+        "weather": "OpenWeather API",
+        "rainfall": "IMD Open Data"
+      }
+    }
+  },
+  "all_alerts": [
+    {
+      "id": "Delhi_aqi_hazardous_2026-03-06",
+      "city": "Delhi",
+      "type": "AIR_QUALITY",
+      "severity": "CRITICAL",
+      "title": "Hazardous Air Quality in Delhi",
+      "message": "AQI 408 exceeds hazardous threshold (300). PM2.5 approximately 175 \u00b5g/m\u00b3 \u2014 WHO annual limit is 5 \u00b5g/m\u00b3.",
+      "threshold": "AQI > 300",
+      "value": 408,
+      "action": "Health advisory: Avoid outdoor activities. Use N95 masks. Keep windows closed.",
+      "timestamp": "2026-03-06T09:49:20.085422"
+    },
+    {
+      "id": "Jaipur_aqi_unhealthy_2026-03-06",
+      "city": "Jaipur",
+      "type": "AIR_QUALITY",
+      "severity": "HIGH",
+      "title": "Unhealthy Air Quality in Jaipur",
+      "message": "AQI 177 exceeds unhealthy threshold. Sensitive groups at risk.",
+      "threshold": "AQI > 150",
+      "value": 177,
+      "action": "Limit outdoor exertion. Wear mask. Monitor symptoms.",
+      "timestamp": "2026-03-06T09:49:21.976402"
+    },
+    {
+      "id": "Jaipur_heat_severe_2026-03-06",
+      "city": "Jaipur",
+      "type": "TEMPERATURE",
+      "severity": "CRITICAL",
+      "title": "Severe Heatwave in Jaipur",
+      "message": "Temperature 47.2\u00b0C \u2014 Severe heatwave. Heat stroke risk extreme.",
+      "threshold": "Temp \u2265 45.0\u00b0C",
+      "value": 47.2,
+      "action": "Stay indoors. Hydrate. Avoid outdoor activity 10am\u20135pm.",
+      "timestamp": "2026-03-06T09:49:21.976402"
+    },
+    {
+      "id": "Kolkata_aqi_unhealthy_2026-03-06",
+      "city": "Kolkata",
+      "type": "AIR_QUALITY",
+      "severity": "HIGH",
+      "title": "Unhealthy Air Quality in Kolkata",
+      "message": "AQI 185 exceeds unhealthy threshold. Sensitive groups at risk.",
+      "threshold": "AQI > 150",
+      "value": 185,
+      "action": "Limit outdoor exertion. Wear mask. Monitor symptoms.",
+      "timestamp": "2026-03-06T09:49:22.475405"
+    },
+    {
+      "id": "Kolkata_heat_2026-03-06",
+      "city": "Kolkata",
+      "type": "TEMPERATURE",
+      "severity": "HIGH",
+      "title": "Heatwave Conditions in Kolkata",
+      "message": "Temperature 41.5\u00b0C meets IMD heatwave definition (\u226540\u00b0C).",
+      "threshold": "Temp \u2265 40.0\u00b0C",
+      "value": 41.5,
+      "action": "Limit outdoor exposure. Ensure adequate water intake.",
+      "timestamp": "2026-03-06T09:49:22.475405"
+    }
+  ]
+}
